@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo Simples</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      overflow:hidden;
+      background:#222;
+    }
+
+    #game{
+      width:100vw;
+      height:100vh;
+      position:relative;
+      background:linear-gradient(to bottom, #4facfe, #00f2fe);
+    }
+
+    #player{
+      width:80px;
+      height:80px;
+      position:absolute;
+      left:100px;
+      top:100px;
+      background-image:url("fr.jpg");
+      background-size:cover;
+      background-position:center;
+      border-radius:10px;
+    }
+
+    h1{
+      position:absolute;
+      top:10px;
+      left:10px;
+      color:white;
+      font-family:Arial;
+      z-index:10;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game">
+    <h1>Use W A S D ou SETAS</h1>
+    <div id="player"></div>
+  </div>
+
+  <script>
+    const player = document.getElementById("player");
+
+    let x = 100;
+    let y = 100;
+    let speed = 5;
+
+    const keys = {};
+
+    document.addEventListener("keydown", (e)=>{
+      keys[e.key.toLowerCase()] = true;
+    });
+
+    document.addEventListener("keyup", (e)=>{
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    function update(){
+
+      // Movimento WASD
+      if(keys["w"] || keys["arrowup"]){
+        y -= speed;
+      }
+
+      if(keys["s"] || keys["arrowdown"]){
+        y += speed;
+      }
+
+      if(keys["a"] || keys["arrowleft"]){
+        x -= speed;
+      }
+
+      if(keys["d"] || keys["arrowright"]){
+        x += speed;
+      }
+
+      // Limites da tela
+      if(x < 0) x = 0;
+      if(y < 0) y = 0;
+
+      if(x > window.innerWidth - 80){
+        x = window.innerWidth - 80;
+      }
+
+      if(y > window.innerHeight - 80){
+        y = window.innerHeight - 80;
+      }
+
+      player.style.left = x + "px";
+      player.style.top = y + "px";
+
+      requestAnimationFrame(update);
+    }
+
+    update();
+  </script>
+
+</body>
+</html>
